@@ -1,0 +1,128 @@
+spec_version: 1
+job:
+  name: synthetic_transport
+  outdir: out
+  date: auto
+  title: 'Synthetic transport: two current sweeps'
+  subtitle: Synthetic data | editable Origin graphs
+outputs:
+  opju: '{outdir}/{job}_{date}.opju'
+  pptx: '{outdir}/{job}_{date}.pptx'
+  png: '{outdir}/png/{graph}.png'
+  png_width: 900
+runtime:
+  hide_origin: true
+input:
+  format:
+    sep: "\t"
+    header_rows: 1
+    encoding: utf-8
+  columns:
+    temp:
+      header: Temp (K)
+    current:
+      header: current (A)
+    ch2_v:
+      header: ch2 voltage (V)
+datasets:
+- id: T60K
+  file: examples/T60K.tsv
+  label: T60K
+- id: T80K
+  file: examples/T80K.tsv
+  label: T80K
+dataset_defaults:
+  sweep:
+    kind: none
+  temp:
+    mean_of: temp
+workbooks:
+- id: main
+  name: R data
+  sheet_name: '{label}'
+  columns:
+  - name: I_A
+    source:
+      role: current
+  - name: V_V
+    source:
+      role: ch2_v
+  - name: I_uA
+    labtalk: A*1000000
+    py: scale(I_A,1e6)
+    long: I
+    unit: \g(m)A
+  - name: R_ohm
+    labtalk: B/A
+    py: safediv(V_V, I_A)
+    long: R
+    unit: \g(W)
+graphs:
+  for_each:
+    ds:
+    - T60K
+    - T80K
+  name: '{ds.label} R-I'
+  sheet:
+    book: R data
+    sheet: '{ds.label}'
+  template: line
+  font: Arial
+  axis:
+    points:
+      y: '>0'
+    x:
+      divisions: 3
+      candidates:
+      - 1
+      - 2
+      - 5
+    y:
+      divisions: 2.5
+      candidates:
+      - 1
+      - 1.5
+      - 2
+      - 5
+      - 10
+  variants:
+    R:
+      series:
+      - y: R_ohm
+        x: I_uA
+        color: 2
+        legend: R = V/I
+deck:
+  slide_size_in:
+  - 13.333
+  - 7.5
+  layout:
+    content:
+      l: 1.2
+      r: 12.2
+      t: 1.3
+      b: 6.9
+    gap:
+      x: 0.3
+      y: 0.3
+    fit: fill
+    caption:
+      place: above
+      dx: 0.02
+      dy: 0.02
+      font:
+        name: Arial
+        size: 14
+  slides:
+  - kind: title
+  - kind: graphs
+    header: Resistance versus current
+    tag: Synthetic data
+    grid:
+    - 1
+    - 2
+    items:
+    - graph: T60K R-I
+      caption: 60K
+    - graph: T80K R-I
+      caption: 80K

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "txt2deck"
+version = "0.3.7"
+description = "Transport measurements to editable Origin graphs and PowerPoint slides"
+requires-python = ">=3.11,<3.14"
+dependencies = ["PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+desktop = ["originpro", "pywin32; sys_platform == 'win32'"]
+
+[project.scripts]
+txt2deck = "txt2deck.cli:main"
+
+[tool.setuptools]
+packages = ["txt2deck"]
+
+[tool.setuptools.package-data]
+txt2deck = ["templates.yaml"]

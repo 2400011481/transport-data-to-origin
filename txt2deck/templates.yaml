@@ -1,0 +1,182 @@
+version: 1
+inputs:
+  bscco8:
+    match:
+    - Temp (K)
+    - current (A)
+    - ch1 voltage (V)
+    format:
+      sep: "\t"
+      header_rows: 1
+      encoding: utf-8
+    sweep:
+      kind: mirror
+    temp:
+      mean_of: temp
+    columns:
+      temp:
+        header: Temp (K)
+      field:
+        header: Field (Oe)
+      count:
+        header: Count
+      current:
+        header: current (A)
+      ch1_v:
+        header: ch1 voltage (V)
+      ch2_v:
+        header: ch2 voltage (V)
+      offset:
+        header: offset (V)
+      time:
+        header: time (ms)
+  rt11:
+    match:
+    - Temp (K)
+    - ch1 Resistance (Ohm)
+    format:
+      sep: "\t"
+      header_rows: 1
+      encoding: utf-8
+    sweep:
+      kind: none
+    temp:
+      mean_of: temp
+    columns:
+      temp:
+        header: Temp (K)
+      field:
+        header: Field (Oe)
+      current:
+        header: current (A)
+      ch1_v:
+        header: ch1 voltage (V)
+      ch1_offset:
+        header: ch1 Offset (V)
+      ch1_R:
+        header: ch1 Resistance (Ohm)
+      ch2_v:
+        header: ch2 voltage (V)
+      ch2_offset:
+        header: ch2 Offset (V)
+      ch2_R:
+        header: ch2 Resistance (Ohm)
+      time:
+        header: time (ms)
+      v0:
+        header: V0 (V)
+  contact7:
+    match:
+    - Temp (K)
+    - current (A)
+    - voltage (V)
+    format:
+      sep: "\t"
+      header_rows: 1
+      encoding: utf-8
+    sweep:
+      kind: mirror
+    temp:
+      mean_of: temp
+    columns:
+      temp:
+        header: Temp (K)
+      field:
+        header: Field (Oe)
+      count:
+        header: Count
+      current:
+        header: current (A)
+      voltage:
+        header: voltage (V)
+      offset:
+        header: offset (V)
+      time:
+        header: time (ms)
+  logic5:
+    match:
+    - time (s)
+    - I1 (A)
+    - I2 (A)
+    - V sample (V)
+    - V R (V)
+    format:
+      sep: "\t"
+      header_rows: 1
+      encoding: utf-8
+    sweep:
+      kind: none
+    columns:
+      time:
+        header: time (s)
+      i1:
+        header: I1 (A)
+      i2:
+        header: I2 (A)
+      sample_voltage:
+        header: V sample (V)
+      r_voltage:
+        header: V R (V)
+  angle_resistance:
+    match:
+    - theta_deg
+    - R_ohm
+    format:
+      sep: "\t"
+      header_rows: 1
+      encoding: utf-8
+    sweep:
+      kind: none
+    columns:
+      angle:
+        header: theta_deg
+      resistance:
+        header: R_ohm
+  field_resistance:
+    match:
+    - Field (Oe)
+    - Resistance (Ohm)
+    format:
+      sep: "\t"
+      header_rows: 1
+      encoding: utf-8
+    sweep:
+      kind: none
+    columns:
+      field:
+        header: Field (Oe)
+      resistance:
+        header: Resistance (Ohm)
+  temperature_resistance:
+    match:
+    - Temp (K)
+    - Resistance (Ohm)
+    format:
+      sep: "\t"
+      header_rows: 1
+      encoding: utf-8
+    sweep:
+      kind: none
+    temp:
+      mean_of: temp
+    columns:
+      temp:
+        header: Temp (K)
+      resistance:
+        header: Resistance (Ohm)
+  xy_series:
+    match:
+    - x
+    - y
+    format:
+      sep: "\t"
+      header_rows: 1
+      encoding: utf-8
+    sweep:
+      kind: none
+    columns:
+      x:
+        header: x
+      y:
+        header: y
+templates: {}
